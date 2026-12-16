@@ -1,3 +1,4 @@
+/* Shared page layout and typography */
 body {
     max-width: 44rem;
     margin: 0 auto;
@@ -23,6 +24,7 @@ a {
     text-underline-offset: 0.2em;
 }
 
+/* Dashboard navigation and timer buttons */
 .sidebar {
     display: flex;
     flex-wrap: wrap;
@@ -46,6 +48,7 @@ a {
     background: #005564;
 }
 
+/* Dashboard statistics and conditions rows */
 .main-stats, #conditions {
     margin: 1.5rem 0;
     border-top: 1px solid #cfdee4;
@@ -79,6 +82,7 @@ a {
     gap: 1rem;
 }
 
+/* Keep the digits aligned as the timer counts up. */
 #timer {
     font-size: clamp(2.5rem, 11vw, 5rem);
     font-variant-numeric: tabular-nums;
