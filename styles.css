@@ -1,4 +1,91 @@
+body {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 8vw, 5rem) 1.25rem;
+    font: 1rem/1.6 system-ui, sans-serif;
+    color: #17344a;
+    background: #f7fafb;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+header p {
+    margin: 0;
+}
+
+a {
+    color: #006f80;
+    text-underline-offset: 0.2em;
+}
+
 .sidebar {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0 2rem;
+}
+
+.sidebar a, button {
+    padding: 0.6rem 1.1rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: #006f80;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sidebar a:hover, button:hover {
+    background: #005564;
+}
+
+.main-stats, #conditions {
+    margin: 1.5rem 0;
+    border-top: 1px solid #cfdee4;
+    font-variant-numeric: tabular-nums;
+}
+
+.main-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.main-stats > *, #conditions p {
+    margin: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid #cfdee4;
+}
+
+.main-stats h2 {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.main-stats p, #conditions span {
+    text-align: right;
+    font-weight: 650;
+}
+
+#conditions p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#timer {
+    font-size: clamp(2.5rem, 11vw, 5rem);
+    font-variant-numeric: tabular-nums;
+}
+
+footer {
+    margin-top: 3rem;
+    color: #536976;
+    font-size: 0.875rem;
 }
