@@ -1,4 +1,4 @@
-# SailTrack
+## SailTrack
 
 SailTrack is a small browser-based sailing companion for timing sailing sessions and checking local wind and tide conditions.
 
