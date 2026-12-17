@@ -20,5 +20,38 @@
         <a href="../index.html">Back</a>
         <ul id="session-history"></ul>
     </div>
+    <!-- ARIA (Accessible Rich Internet Applications) describes controls to assistive
+         technology like screen readers, which can read the page aloud.
+         This button only shows an image, so aria-label gives it a spoken name.
+         A screen reader might say "Toggle Skippy chat, button". The empty alt=""
+         lets it skip the image because the button already explains the action. -->
+    <!-- popovertarget tells the browser which element to open or close by ID.
+         This is what makes the click work without JavaScript. -->
+    <button id="skippy-toggle" type="button" popovertarget="skippy-chat" aria-label="Toggle Skippy chat">
+        <img src="../assets/skippy.png" alt="">
+    </button>
+    <!-- popover starts hidden. The browser shows it above the page when opened
+         and closes it on Escape or a click outside. -->
+    <!-- aria-label supplies text directly. aria-labelledby takes an ID instead.
+         Here the browser finds id="skippy-title" and uses its text, "Skippy",
+         to name this section. Changing the visible title updates that name too. -->
+    <section id="skippy-chat" popover aria-labelledby="skippy-title">
+        <header>
+            <strong id="skippy-title">Skippy</strong>
+            <!-- &times; draws the close symbol. aria-label explains what it does.
+                 popovertargetaction="hide" makes this button close the chat only. -->
+            <button id="skippy-close" type="button" popovertarget="skippy-chat" popovertargetaction="hide" aria-label="Close chat">&times;</button>
+        </header>
+        <!-- role describes what an element is for. "log" means entries arrive in order.
+             When skippy.js appends a message here, a screen reader can announce it
+             after it finishes speaking. The role itself doesn't save any messages. -->
+        <div id="skippy-messages" role="log" aria-label="Chat messages"></div>
+        <!-- aria-label keeps the input named even after typing hides the placeholder.
+             Send already has visible text that screen readers can use as its name. -->
+        <div id="skippy-composer">
+            <input id="skippy-input" type="text" aria-label="Message Skippy" placeholder="Chat coming soon" disabled>
+            <button id="skippy-send" type="button" disabled>Send</button>
+        </div>
+    </section>
 </body>
 </html>
