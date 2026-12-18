@@ -143,6 +143,17 @@ footer {
     width: 100%;
 }
 
+.user-message {
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    background-color: var(--color-muted);
+    padding: 10px;
+    align-items: flex-end;
+    color: var(--color-on-primary);
+}
+
 #skippy-chat {
 
     /* Leave room for the bubble, the space below it and a gap above it. */
@@ -156,15 +167,35 @@ footer {
     color: inherit;
 }
 
-#default-msg {
+.ai-message {
     margin: 10px;
     display: flex;
     flex-direction: column;
     border-radius: 15px;
     background-color: var(--color-primary);
     padding: 10px;
-    align-items: flex-start;
-    color: var(--color-text);
+    align-items: flex-end;
+    color: var(--color-on-primary);
+}
+
+/* Keep Markdown inside the bubble, including wide tables and code samples. */
+#skippy-messages :is(.ai-message, .user-message) > * {
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-block: 0.25rem;
+}
+
+#skippy-messages :is(pre, table) {
+    display: block;
+    overflow-x: auto;
+}
+
+#skippy-messages a {
+    color: inherit;
+}
+
+#skippy-messages :is(h1, h2, h3) {
+    font-size: 1.1rem;
 }
 
 /* Only apply the grid while the chat is open so it stays hidden when closed.

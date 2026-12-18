@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="../styles.css">
     <script src="../js/utils.js" defer></script>
     <script src="../js/conditions.js" defer></script>
+    <script src="../js/vendor/marked.umd.js" defer></script>
+    <script src="../js/vendor/purify.min.js" defer></script>
+    <script src="../js/skippy.js" defer></script>
 </head>
 <body>
     <div class="main-container">
@@ -46,13 +49,15 @@
         <!-- role describes what an element is for. "log" means entries arrive in order.
              When skippy.js appends a message here, a screen reader can announce it
              after it finishes speaking. The role itself doesn't save any messages. -->
-        <div id="skippy-messages" role="log" aria-label="Chat messages"></div>
+        <div id="skippy-messages" role="log" aria-label="Chat messages">
+            <p class="ai-message">Hey There! I'm Skippy, your helpful sailing assistant here to guide you on the weather, what to wear, and how to improve your sailing!</p>
+        </div>
         <!-- aria-label keeps the input named even after typing hides the placeholder.
              Send already has visible text that screen readers can use as its name. -->
-        <div id="skippy-composer">
-            <input id="skippy-input" type="text" aria-label="Message Skippy" placeholder="Chat coming soon" disabled>
-            <button id="skippy-send" type="button" disabled>Send</button>
-        </div>
+        <form id="skippy-composer">
+            <input id="skippy-input" type="text" aria-label="Message Skippy" placeholder="Message Skippy">
+            <button id="skippy-send" type="submit">Send</button>
+        </form>
     </section>
 </body>
 </html>
